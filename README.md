@@ -68,6 +68,7 @@ autopro-service/
 ├── preview-cotizar.jpg     # Vista previa - Formulario + info
 ├── preview-contacto.jpg    # Vista previa - Mapa + horarios
 ├── preview-full.jpg        # Página completa
+├── LICENSE                 # MIT License
 └── README.md
 ```
 
