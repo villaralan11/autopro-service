@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoPro Service — Taller Mecánico en CDMX | Cotiza tu servicio</title>
+  <meta name="description" content="AutoPro Service, taller mecánico certificado en Ciudad de México: diagnóstico computarizado, frenos, suspensión, mantenimiento preventivo y garantía por escrito de 12 meses. Cotiza tu servicio en línea y recibe respuesta en menos de 24 horas.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AutoPro Service — Taller Mecánico en CDMX">
+  <meta property="og:description" content="Diagnóstico honesto, refacciones OEM y garantía por escrito de 12 meses. Cotiza tu servicio en línea.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=80">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF6B00' d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <style>
+    /* ============ RESET Y BASE ============ */
+    :root{
+      --negro:#111111;
+      --gris:#2B2B2B;
+      --naranja:#FF6B00;
+      --amarillo:#FFC107;
+      --texto:#E9E9E9;
+      --texto-suave:#A9A9A9;
+      --borde:#3A3A3A;
+      --tarjeta:#1B1B1B;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{
+      font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+      background:var(--negro);color:var(--texto);
+      line-height:1.65;font-size:1rem;overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;height:auto;display:block}
+    [hidden]{display:none!important}
+    ::selection{background:var(--naranja);color:#111}
+    ::-webkit-scrollbar{width:11px}
+    ::-webkit-scrollbar-track{background:#0C0C0C}
+    ::-webkit-scrollbar-thumb{background:#3A3A3A;border-radius:8px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--naranja)}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+      outline:2px solid var(--amarillo);outline-offset:2px;
+    }
+
+    /* ============ UTILIDADES ============ */
+    .container{width:min(1180px,92%);margin-inline:auto}
+    .section{padding:clamp(64px,9vw,110px) 0;position:relative}
+    .bg-alt{background:var(--gris)}
+    h1,h2,h3,h4{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:1.04;letter-spacing:.045em;text-transform:uppercase}
+    .section-head{max-width:760px;margin-bottom:clamp(38px,6vw,58px)}
+    .section-head.center{margin-inline:auto;text-align:center}
+    .section-head.center .section-tag{justify-content:center}
+    .section-tag{
+      display:inline-flex;align-items:center;gap:12px;
+      font-weight:700;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;
+      color:var(--naranja);margin-bottom:14px;
+    }
+    .section-tag::before{content:"";width:34px;height:3px;background:var(--naranja)}
+    .section-title{font-size:clamp(2.3rem,5vw,3.5rem);color:#fff;margin-bottom:14px}
+    .accent{color:var(--naranja)}
+    .section-sub{color:var(--texto-suave);font-size:1.02rem}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 30px;border-radius:8px;border:2px solid transparent;
+      font-weight:700;font-size:.92rem;letter-spacing:.05em;text-transform:uppercase;
+      text-decoration:none;cursor:pointer;font-family:inherit;
+      transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease;
+    }
+    .btn-primary{background:var(--naranja);color:#141414}
+    .btn-primary:hover{background:var(--amarillo);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,193,7,.28)}
+    .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+    .btn-ghost:hover{border-color:var(--naranja);color:var(--naranja);transform:translateY(-2px)}
+    .btn-sm{padding:10px 20px;font-size:.82rem;border-radius:7px}
+    .btn-wa{background:#25D366;color:#fff}
+    .btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,211,102,.3)}
+    .skip-link{position:absolute;left:-999px;top:0;background:var(--amarillo);color:#111;padding:10px 16px;font-weight:700;z-index:200;border-radius:0 0 8px 0;text-decoration:none}
+    .skip-link:focus{left:0}
+    /* Evita que el contenido mínimo (p. ej. tablas con min-width) expanda las pistas del grid */
+    .quote-wrap > *,.contact-wrap > *,.footer-grid > *,
+    .services-grid > *,.testi-grid > *,.why-grid > *{min-width:0}
+
+    /* ============ HEADER ============ */
+    .site-header{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:rgba(17,17,17,.78);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.09);
+      transition:background-color .3s ease;
+    }
+    .site-header.scrolled{background:rgba(17,17,17,.97)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:.07em;color:#fff;text-decoration:none;line-height:1}
+    .brand svg{width:26px;height:26px;color:var(--naranja);flex:none}
+    .brand span{color:var(--naranja)}
+    .main-nav{display:flex;align-items:center;gap:26px}
+    .main-nav > a:not(.btn){color:#D6D6D6;text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s ease}
+    .main-nav > a:not(.btn):hover{color:var(--amarillo)}
+    .menu-btn{
+      display:none;width:46px;height:46px;border-radius:9px;cursor:pointer;place-items:center;
+      background:rgba(255,255,255,.06);border:1px solid var(--borde);color:#fff;z-index:110;position:relative;
+    }
+    .menu-btn svg{width:22px;height:22px}
+    .menu-btn .icon-close{display:none}
+    body.nav-open .menu-btn .icon-burger{display:none}
+    body.nav-open .menu-btn .icon-close{display:block}
+    body.nav-open{overflow:hidden}
+    @media (max-width:940px){
+      .menu-btn{display:grid}
+      .main-nav{
+        position:fixed;inset:0;background:rgba(17,17,17,.98);
+        flex-direction:column;justify-content:center;gap:22px;
+        transform:translateX(100%);transition:transform .32s ease;z-index:105;
+      }
+      .main-nav.open{transform:none}
+      .main-nav > a:not(.btn){font-size:1.2rem}
+    }
+
+    /* ============ HERO ============ */
+    .hero{
+      position:relative;min-height:100vh;min-height:100svh;
+      display:flex;align-items:center;padding:140px 0 80px;
+      isolation:isolate;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;z-index:-2;
+      background:url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+      animation:hero-zoom 2.8s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes hero-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+    .hero-overlay{
+      position:absolute;inset:0;z-index:-1;
+      background:linear-gradient(100deg,rgba(17,17,17,.94) 28%,rgba(17,17,17,.72) 58%,rgba(17,17,17,.55));
+    }
+    .hero-overlay::after{
+      content:"";position:absolute;left:0;right:0;bottom:0;height:120px;
+      background:linear-gradient(transparent,var(--negro));
+    }
+    .hero-content{max-width:840px}
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:10px;
+      background:rgba(255,107,0,.14);border:1px solid rgba(255,107,0,.5);
+      color:var(--amarillo);font-size:.76rem;font-weight:700;
+      letter-spacing:.2em;text-transform:uppercase;
+      padding:9px 18px;border-radius:999px;margin-bottom:26px;
+    }
+    .hero h1{font-size:clamp(3.1rem,8.5vw,6rem);color:#fff;margin-bottom:20px}
+    .hero-sub{font-size:clamp(1rem,1.6vw,1.18rem);color:#CFCFCF;max-width:620px;margin-bottom:34px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:16px}
+    .hero-stats{
+      display:grid;grid-template-columns:repeat(4,auto);justify-content:start;
+      gap:clamp(26px,5vw,64px);margin-top:clamp(40px,7vh,70px);
+      padding-top:30px;border-top:1px solid rgba(255,255,255,.16);
+    }
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,3.6vw,2.7rem);color:var(--amarillo);letter-spacing:.04em}
+    .stat-label{font-size:.74rem;color:#B9B9B9;text-transform:uppercase;letter-spacing:.14em;margin-top:2px}
+    .js .hero-content > *{animation:hero-in .85s cubic-bezier(.22,1,.36,1) both}
+    .js .hero-content > *:nth-child(2){animation-delay:.1s}
+    .js .hero-content > *:nth-child(3){animation-delay:.2s}
+    .js .hero-content > *:nth-child(4){animation-delay:.3s}
+    .js .hero-content > *:nth-child(5){animation-delay:.42s}
+    @keyframes hero-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+    @media (max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+
+    /* ============ FRANJA INDUSTRIAL ============ */
+    .hazard{
+      height:12px;
+      background:repeating-linear-gradient(-45deg,var(--amarillo) 0 18px,var(--negro) 18px 36px);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    /* ============ SERVICIOS ============ */
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .service-card{
+      background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;
+      padding:28px 24px;display:flex;flex-direction:column;
+      transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+    }
+    .service-card:hover{
+      transform:translateY(-8px) scale(1.03);
+      border-color:var(--naranja);
+      box-shadow:0 20px 42px rgba(255,107,0,.2);
+    }
+    .service-icon{
+      width:56px;height:56px;border-radius:10px;flex:none;
+      border:2px solid var(--naranja);color:var(--naranja);
+      display:grid;place-items:center;margin-bottom:20px;
+      transition:background-color .3s ease,color .3s ease;
+    }
+    .service-icon svg{width:28px;height:28px}
+    .service-card:hover .service-icon{background:var(--naranja);color:#111}
+    .service-card h3{font-size:1.5rem;color:#fff;margin-bottom:10px}
+    .service-card p{color:var(--texto-suave);font-size:.92rem;flex:1}
+    .service-price{margin-top:16px;font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--amarillo);text-transform:uppercase}
+    .card-cta{margin-top:10px;color:var(--naranja);text-decoration:none;font-size:.86rem;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+    .card-cta:hover{color:var(--amarillo)}
+    @media (max-width:1024px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.services-grid{grid-template-columns:1fr}}
+
+    /* ============ POR QUÉ ELEGIRNOS ============ */
+    .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .why-card{
+      display:flex;gap:20px;align-items:flex-start;
+      background:rgba(17,17,17,.55);border:1px solid #3F3F3F;
+      border-left:4px solid var(--naranja);border-radius:10px;padding:26px;
+    }
+    .why-icon{
+      width:52px;height:52px;flex:none;border-radius:50%;
+      background:rgba(255,107,0,.12);border:1px solid rgba(255,107,0,.45);
+      color:var(--naranja);display:grid;place-items:center;
+    }
+    .why-icon svg{width:26px;height:26px}
+    .why-card h3{color:#fff;font-size:1.4rem;margin-bottom:8px}
+    .why-card p{color:var(--texto-suave);font-size:.94rem}
+    @media (max-width:780px){.why-grid{grid-template-columns:1fr}}
+
+    /* ============ PROCESO (TIMELINE) ============ */
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+    .timeline::before{
+      content:"";position:absolute;top:36px;left:8%;right:8%;height:3px;
+      background:linear-gradient(90deg,var(--naranja),var(--amarillo));opacity:.85;
+    }
+    .step{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+    .step-num{
+      width:72px;height:72px;margin-bottom:20px;border-radius:50%;flex:none;
+      background:var(--negro);border:3px solid var(--naranja);color:var(--amarillo);
+      display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:1.9rem;
+      position:relative;z-index:1;box-shadow:0 0 0 6px var(--negro);
+    }
+    .step h3{color:#fff;font-size:1.45rem;margin-bottom:10px}
+    .step p{color:var(--texto-suave);font-size:.92rem}
+    @media (max-width:860px){
+      .timeline{grid-template-columns:1fr;gap:34px}
+      .timeline::before{top:8px;bottom:8px;left:35px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--naranja),var(--amarillo))}
+      .step{display:grid;grid-template-columns:72px 1fr;column-gap:20px;text-align:left;align-items:start}
+      .step-num{margin-bottom:0}
+    }
+
+    /* ============ GALERÍA ============ */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .gallery-item{
+      position:relative;overflow:hidden;border-radius:12px;
+      border:1px solid var(--borde);aspect-ratio:4/3;margin:0;
+    }
+    .gallery-item img{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      transition:transform .55s ease;
+    }
+    .gallery-item:hover img{transform:scale(1.09)}
+    .gallery-item figcaption{
+      position:absolute;left:0;right:0;bottom:0;padding:38px 18px 16px;z-index:1;
+      background:linear-gradient(transparent,rgba(17,17,17,.94));
+      font-weight:600;font-size:.95rem;color:#fff;
+    }
+    @media (max-width:1024px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.gallery-grid{grid-template-columns:1fr}}
+
+    /* ============ TESTIMONIOS ============ */
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .testi-card{
+      background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;
+      padding:30px;position:relative;display:flex;flex-direction:column;
+      transition:transform .3s ease,border-color .3s ease;
+    }
+    .testi-card:hover{transform:translateY(-6px);border-color:rgba(255,107,0,.55)}
+    .testi-card::before{
+      content:"“";position:absolute;top:2px;right:22px;
+      font-family:'Bebas Neue',sans-serif;font-size:5.4rem;line-height:1;
+      color:rgba(255,107,0,.28);
+    }
+    .stars{color:var(--amarillo);letter-spacing:4px;font-size:1.05rem;margin-bottom:14px}
+    .testi-card blockquote{color:#D9D9D9;font-size:.95rem;flex:1;margin-bottom:22px}
+    .testi-user{display:flex;align-items:center;gap:14px}
+    .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--naranja);flex:none}
+    .testi-user strong{display:block;color:#fff;font-size:.95rem}
+    .testi-user span{color:var(--texto-suave);font-size:.82rem}
+    @media (max-width:1024px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.testi-grid{grid-template-columns:1fr}}
+
+    /* ============ COTIZACIÓN ============ */
+    .quote-wrap{display:grid;grid-template-columns:.92fr 1.15fr;gap:clamp(30px,5vw,54px);align-items:start}
+    .check-list{list-style:none;display:grid;gap:14px;margin:26px 0}
+    .check-list li{display:flex;gap:12px;align-items:flex-start;color:#D9D9D9;font-size:.95rem}
+    .check-list svg{width:22px;height:22px;color:var(--amarillo);flex:none;margin-top:2px}
+    .quick-card{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:24px;display:grid;gap:14px}
+    .quick-card strong{color:#fff;font-size:.88rem;letter-spacing:.16em;text-transform:uppercase}
+    .quick-card a{color:#DADADA;text-decoration:none;display:flex;align-items:center;gap:12px;font-weight:600;font-size:.94rem}
+    .quick-card a:hover{color:var(--amarillo)}
+    .quick-card svg{width:20px;height:20px;color:var(--naranja);flex:none}
+    .form-card{
+      background:var(--tarjeta);border:1px solid var(--borde);
+      border-top:4px solid var(--naranja);border-radius:14px;
+      padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px rgba(0,0,0,.35);
+    }
+    .field{margin-bottom:18px}
+    .field label{display:block;font-weight:600;font-size:.88rem;color:#fff;margin-bottom:8px}
+    .field label .req{color:var(--naranja)}
+    .control{
+      width:100%;background:#141414;border:1px solid #444;color:#fff;
+      padding:13px 15px;border-radius:8px;font:inherit;font-size:.95rem;
+      transition:border-color .2s ease,box-shadow .2s ease;
+    }
+    .control::placeholder{color:#777}
+    .control:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(255,107,0,.18)}
+    textarea.control{min-height:120px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field .error-msg{display:none;color:#FF7B7B;font-size:.82rem;margin-top:7px}
+    .field.invalid .error-msg{display:block}
+    .field.invalid .control{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.15)}
+    .form-card .btn{width:100%}
+    .form-note{color:var(--texto-suave);font-size:.83rem;margin-top:14px;text-align:center}
+    .form-success{
+      display:flex;gap:16px;align-items:flex-start;
+      background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.5);
+      border-radius:10px;padding:18px;margin-top:20px;color:#CFF5DC;
+    }
+    .form-success svg{width:30px;height:30px;flex:none;color:#25D366}
+    .form-success strong{color:#fff}
+    .form-success p{font-size:.9rem;margin-top:4px;color:#BFE9CB}
+    @media (max-width:560px){.form-row{grid-template-columns:1fr}}
+    @media (max-width:900px){.quote-wrap{grid-template-columns:1fr}}
+
+    /* ============ CONTACTO / MAPA / HORARIOS ============ */
+    .contact-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4.5vw,44px);align-items:stretch}
+    .horarios-card{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:24px;margin-bottom:20px}
+    .horarios-card h3{color:#fff;font-size:1.5rem;margin-bottom:16px}
+    .table-scroll{overflow-x:auto}
+    .table-scroll table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:360px}
+    .table-scroll th,.table-scroll td{padding:11px 12px;border-bottom:1px solid #333;text-align:left;color:#D6D6D6}
+    .table-scroll th{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--texto-suave)}
+    .table-scroll tr:last-child td{border-bottom:0}
+    tr.hoy{background:rgba(255,107,0,.13)}
+    tr.hoy td:first-child{color:var(--amarillo);font-weight:700}
+    .hoy-badge{
+      display:inline-block;background:var(--naranja);color:#111;
+      font-size:.68rem;font-weight:800;letter-spacing:.08em;
+      padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle;
+    }
+    .chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+    .chip-ok{background:rgba(37,211,102,.14);color:#4ADE80;border:1px solid rgba(37,211,102,.4)}
+    .chip-off{background:rgba(255,90,90,.12);color:#FF8A8A;border:1px solid rgba(255,90,90,.35)}
+    .contact-list{list-style:none;display:grid;gap:12px;margin-top:22px}
+    .contact-list li{display:flex;gap:12px;align-items:flex-start;color:#D6D6D6;font-size:.95rem}
+    .contact-list svg{width:20px;height:20px;color:var(--naranja);flex:none;margin-top:3px}
+    .contact-list a{color:#D6D6D6;text-decoration:none}
+    .contact-list a:hover{color:var(--amarillo)}
+    .map-card{border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--tarjeta);min-height:420px}
+    .map-card iframe{width:100%;height:100%;flex:1;min-height:420px;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+    @media (max-width:900px){.contact-wrap{grid-template-columns:1fr}}
+
+    /* ============ FOOTER ============ */
+    .site-footer{background:#0C0C0C;border-top:1px solid #262626;padding-top:64px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px}
+    .footer-brand{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#fff;margin-bottom:14px;text-decoration:none;letter-spacing:.07em}
+    .footer-brand svg{width:24px;height:24px;color:var(--naranja)}
+    .footer-brand span{color:var(--naranja)}
+    .footer-col h4{color:#fff;font-size:1.25rem;margin-bottom:16px}
+    .footer-col p{color:#A0A0A0;font-size:.92rem}
+    .footer-links{list-style:none;display:grid;gap:10px}
+    .footer-links a{color:#A0A0A0;text-decoration:none;font-size:.92rem;transition:color .2s ease}
+    .footer-links a:hover{color:var(--amarillo)}
+    .socials{display:flex;gap:12px;margin-top:18px}
+    .socials a{width:40px;height:40px;border-radius:50%;border:1px solid #3A3A3A;display:grid;place-items:center;color:#C9C9C9;transition:transform .25s ease,color .25s ease,border-color .25s ease}
+    .socials a:hover{border-color:var(--naranja);color:var(--naranja);transform:translateY(-3px)}
+    .socials svg{width:18px;height:18px}
+    .footer-bottom{
+      border-top:1px solid #222;margin-top:46px;padding:20px 0;
+      display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+      color:#7C7C7C;font-size:.84rem;
+    }
+    @media (max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+    /* ============ BOTÓN FLOTANTE WHATSAPP ============ */
+    .whatsapp-fab{
+      position:fixed;right:20px;bottom:20px;width:60px;height:60px;
+      border-radius:50%;background:#25D366;color:#fff;
+      display:grid;place-items:center;z-index:90;
+      box-shadow:0 10px 26px rgba(0,0,0,.45);
+      transition:transform .25s ease;
+      animation:wa-pulse 2.4s infinite;
+    }
+    .whatsapp-fab svg{width:30px;height:30px}
+    .whatsapp-fab:hover{transform:scale(1.1)}
+    @keyframes wa-pulse{
+      0%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.45)}
+      70%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 18px rgba(37,211,102,0)}
+      100%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,0)}
+    }
+
+    /* ============ ANIMACIONES AL SCROLL ============ */
+    /* Ruta moderna: scroll-driven animations (animation-timeline: view()).
+       Ruta alternativa: IntersectionObserver en JS que agrega .in-view. */
+    .reveal{
+      opacity:0;transform:translateY(38px);
+      transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+      transition-delay:var(--d,0s);
+    }
+    .reveal.in-view{opacity:1;transform:none}
+    html.no-js .reveal{opacity:1;transform:none}
+    .grid-stagger > .reveal:nth-child(2){--d:.07s}
+    .grid-stagger > .reveal:nth-child(3){--d:.14s}
+    .grid-stagger > .reveal:nth-child(4){--d:.21s}
+    .grid-stagger > .reveal:nth-child(5){--d:.28s}
+    .grid-stagger > .reveal:nth-child(6){--d:.35s}
+    .grid-stagger > .reveal:nth-child(7){--d:.42s}
+    .grid-stagger > .reveal:nth-child(8){--d:.49s}
+    @supports (animation-timeline: view()){
+      .reveal{
+        transition:none;opacity:1;transform:none;
+        animation-name:reveal-in;
+        animation-duration:auto;
+        animation-timing-function:linear;
+        animation-fill-mode:both;
+        animation-timeline:view();
+        animation-range:entry 6% cover 30%;
+      }
+    }
+    @keyframes reveal-in{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none;animation:none}
+      .hero-bg{animation:none}
+      .js .hero-content > *{animation:none}
+      .whatsapp-fab{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="AutoPro Service — inicio">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        AUTO<span>PRO</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#galeria">Galería</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#cotizar" class="btn btn-primary btn-sm">Cotiza tu servicio</a>
+      </nav>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+        <svg class="icon-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-tag">Taller mecánico certificado · Ciudad de México</p>
+        <h1>Tu auto merece <span class="accent">manos de experto</span></h1>
+        <p class="hero-sub">
+          Diagnóstico honesto, refacciones originales y garantía por escrito de 12 meses.
+          En <strong>AutoPro Service</strong> reparamos tu vehículo como si fuera el nuestro:
+          rápido, transparente y a precio justo.
+        </p>
+        <div class="hero-actions">
+          <a href="#cotizar" class="btn btn-primary">Cotiza tu servicio</a>
+          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Años de experiencia</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">12,000+</div>
+            <div class="stat-label">Autos reparados</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Calificación promedio</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">12 meses</div>
+            <div class="stat-label">Garantía por escrito</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="section-tag">Servicios</p>
+          <h2 class="section-title">Lo que hacemos <span class="accent">por tu auto</span></h2>
+          <p class="section-sub">
+            Del cambio de aceite a la reconstrucción de tu motor: ocho especialidades bajo un mismo techo,
+            con equipo de diagnóstico de última generación y garantía por escrito en cada trabajo.
+          </p>
+        </div>
+        <div class="services-grid grid-stagger">
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c2.8 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.7-6.6 5.5-10Z"/><path d="M9.3 13.8a2.7 2.7 0 0 0 2.2 2.6"/></svg>
+            </div>
+            <h3>Cambio de aceite y filtros</h3>
+            <p>Aceite sintético, filtros OEM y revisión de 21 puntos del vehículo. Listo en menos de 60 minutos, con registro digital para tu carnet de servicio.</p>
+            <div class="service-price">Desde $590 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>
+            </div>
+            <h3>Sistema de frenos</h3>
+            <p>Cambio de balatas y discos, rectificado y purgado del sistema con equipos de presión calibrados. Medimos el desgaste y te mostramos cada pieza.</p>
+            <div class="service-price">Desde $1,250 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="4" width="18.4" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/><path d="M6.5 10.2h2.6l1.3-2.6 2.2 5.2 1.3-2.6h3.6"/></svg>
+            </div>
+            <h3>Diagnóstico computarizado</h3>
+            <p>Escáner OBD-II de última generación para leer códigos de todas las marcas y detectar la falla exacta antes de que una pequeña alarma se vuelva un gasto grande.</p>
+            <div class="service-price">Desde $450 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/></svg>
+            </div>
+            <h3>Alineación y balanceo</h3>
+            <p>Alineación 3D y balanceo dinámico de las cuatro ruedas para un manejo estable, desgaste parejo de llantas y volante perfectamente centrado.</p>
+            <div class="service-price">Desde $780 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 2.8h9M7.5 21.2h9"/><path d="M16.5 3.4 8 5.6l8.5 2.2-8.5 2.2 8.5 2.2L8 14.4l8.5 2.2L8 18.8l8.5 2.2"/></svg>
+            </div>
+            <h3>Suspensión y dirección</h3>
+            <p>Amortiguadores, terminales, rótulas y cajón de dirección con refacciones garantizadas. Eliminamos ruidos, golpes secos y la sensación de auto “suelto”.</p>
+            <div class="service-price">Desde $1,690 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8v18.4M4.2 7.4l15.6 9.2M19.8 7.4 4.2 16.6"/><path d="M9.6 4.4 12 6.6l2.4-2.2M9.6 19.6 12 17.4l2.4 2.2"/></svg>
+            </div>
+            <h3>Aire acondicionado</h3>
+            <p>Recarga de gas, detección de fugas con tinta ultravioleta y reparación de compresores. Cabina fría en menos de dos horas, incluso en plena ola de calor.</p>
+            <div class="service-price">Desde $650 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="7" width="18.4" height="13" rx="2"/><path d="M7 7V4.2M17 7V4.2"/><path d="M6.4 13.5h3.8M14.1 13.5h3.8M16 11.6v3.8"/></svg>
+            </div>
+            <h3>Batería y sistema eléctrico</h3>
+            <p>Prueba de carga, cambio de batería, alternador y motor de arranque. Diagnóstico del sistema de carga completo para que no te quedes parado en la calle.</p>
+            <div class="service-price">Desde $520 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.6 20 5.4v6.2c0 4.9-3.4 8.6-8 10-4.6-1.4-8-5.1-8-10V5.4L12 2.6Z"/><path d="m8.6 11.8 2.4 2.4 4.4-4.8"/></svg>
+            </div>
+            <h3>Mantenimiento preventivo</h3>
+            <p>Programas de servicio por kilometraje que alargan la vida de tu motor y conservan la garantía de agencia. Tú eliges el plan; nosotros lo documentamos todo.</p>
+            <div class="service-price">Desde $980 MXN</div>
+            <a class="card-cta" href="#cotizar">Cotizar ahora <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POR QUÉ ELEGIRNOS ============ -->
+    <section class="section bg-alt" id="nosotros">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-tag">¿Por qué elegirnos?</p>
+          <h2 class="section-title">No somos el taller que <span class="accent">promete y desaparece</span></h2>
+          <p class="section-sub">
+            Trabajamos con evidencia: fotos de cada procedimiento, la pieza dañada en tu mano
+            y una cotización firmada antes de abrir una sola tuerca.
+          </p>
+        </div>
+        <div class="why-grid grid-stagger">
+          <div class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.6"/><path d="m9.4 13.6-1.6 7 4.2-2.4 4.2 2.4-1.6-7"/><path d="m10.6 8.2 1.1 1.2 2.3-2.4"/></svg>
+            </div>
+            <div>
+              <h3>Técnicos certificados</h3>
+              <p>Nuestro equipo cuenta con certificaciones ASE vigentes y más de 200 horas anuales de formación en marcas nacionales e importadas, de un Chevy a un BMW.</p>
+            </div>
+          </div>
+          <div class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2.8H7a1.8 1.8 0 0 0-1.8 1.8v14.8A1.8 1.8 0 0 0 7 21.2h10a1.8 1.8 0 0 0 1.8-1.8V7.6L14 2.8Z"/><path d="M13.8 3v4.6h4.6"/><path d="m9.2 14.4 2 2 3.6-4"/></svg>
+            </div>
+            <div>
+              <h3>Garantía por escrito de 12 meses</h3>
+              <p>Cada trabajo sale de nuestro taller con una póliza firmada. Si algo falla dentro del plazo, lo corregimos sin costo, sin discusiones y sin letra chica.</p>
+            </div>
+          </div>
+          <div class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.2 2.2M16.4 16.4l2.2 2.2M18.6 5.4l-2.2 2.2M7.6 16.4l-2.2 2.2"/></svg>
+            </div>
+            <div>
+              <h3>Refacciones originales OEM</h3>
+              <p>Solo instalamos piezas de proveedores autorizados. Si existe una opción equivalente de menor costo, te la presentamos y nada se instala sin tu aprobación.</p>
+            </div>
+          </div>
+          <div class="why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 2.8h13v18.4l-2.2-1.4-2.1 1.4-2.2-1.4-2.1 1.4-2.2-1.4-2.2 1.4V2.8Z"/><path d="M9 8h6M9 11.6h6M9 15.2h3.4"/></svg>
+            </div>
+            <div>
+              <h3>Precios transparentes</h3>
+              <p>Cotización por escrito con refacciones, mano de obra y tiempo estimado. Sin cobros fantasma, sin “sorpresas de último momento” al recoger tu auto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESO DE TRABAJO ============ -->
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="section-tag">Proceso de trabajo</p>
+          <h2 class="section-title">Así trabajamos, <span class="accent">paso a paso</span></h2>
+          <p class="section-sub">
+            Un proceso de cuatro pasos diseñado para que tú decidas siempre:
+            nunca pagas por algo que no aprobaste por escrito.
+          </p>
+        </div>
+        <ol class="timeline" style="list-style:none">
+          <li class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h3>Diagnóstico</h3>
+              <p>Agendas tu cita (o llegas directo): conectamos el escáner, revisamos los puntos críticos y te explicamos qué le pasa a tu auto en lenguaje simple, no en códigos.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h3>Cotización clara</h3>
+              <p>Recibes el presupuesto por escrito: refacciones, mano de obra y tiempo estimado. Tu auto no se toca hasta que lo apruebas, en persona o por WhatsApp.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h3>Reparación</h3>
+              <p>Trabajamos con refacciones OEM, documentamos cada paso con fotos y el jefe de taller supervisa los puntos de control antes de dar la orden de armado final.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h3>Entrega con garantía</h3>
+              <p>Prueba de manejo final, lavado de cortesía y tu póliza de garantía de 12 meses vigente desde el momento en que enciendes el motor.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="section bg-alt" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-tag">Galería</p>
+          <h2 class="section-title">Trabajos reales, <span class="accent">resultados reales</span></h2>
+          <p class="section-sub">
+            Una muestra de lo que sale de nuestro taller cada semana: motores reconstruidos,
+            frenos nuevos y autos que regresan a la calle como recién salidos de agencia.
+          </p>
+        </div>
+        <div class="gallery-grid grid-stagger">
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=75" alt="Motor reconstruido a detalle en el taller de AutoPro Service" loading="lazy">
+            <figcaption>Reconstrucción de motor</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&q=75" alt="Mecánico de AutoPro Service trabajando debajo de un vehículo" loading="lazy">
+            <figcaption>Trabajo de precisión en taller</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=900&q=75" alt="Diagnóstico computarizado a bordo de un vehículo" loading="lazy">
+            <figcaption>Escaneo computarizado a bordo</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=75" alt="Auto deportivo entregado a punto después del servicio" loading="lazy">
+            <figcaption>Entrega lista para la carretera</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <section class="section" id="testimonios">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="section-tag">Testimonios</p>
+          <h2 class="section-title">Lo que dicen <span class="accent">nuestros clientes</span></h2>
+          <p class="section-sub">
+            Más de 1,200 reseñas entre Google y Facebook con 4.9 de 5 estrellas.
+            Esto dicen algunos de quienes ya nos traen su auto.
+          </p>
+        </div>
+        <div class="testi-grid grid-stagger">
+          <article class="testi-card reveal">
+            <div class="stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
+            <blockquote>
+              “Llevé la camioneta por una falla que en la agencia me cotizaron al doble. Aquí me mostraron
+              la pieza dañada, me explicaron todo y quedó listo el mismo día. Llevo dos años trayéndola
+              y nunca me han cobrado de más.”
+            </blockquote>
+            <div class="testi-user">
+              <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="Retrato de Miguel Ángel Ramírez" loading="lazy">
+              <div>
+                <strong>Miguel Ángel Ramírez</strong>
+                <span>Ford Lobo 2021</span>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card reveal">
+            <div class="stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
+            <blockquote>
+              “Lo que más me gustó fue la transparencia: cotización por escrito, fotos del avance por
+              WhatsApp y me entregaron el auto limpio y a tiempo. La garantía por escrito da muchísima
+              confianza. Ya lo recomiendo con mi familia.”
+            </blockquote>
+            <div class="testi-user">
+              <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="Retrato de Laura Sánchez" loading="lazy">
+              <div>
+                <strong>Laura Sánchez</strong>
+                <span>Toyota Corolla 2019</span>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card reveal">
+            <div class="stars" aria-label="Calificación: 5 de 5 estrellas">★★★★★</div>
+            <blockquote>
+              “Buscaba quién atendiera mi BMW sin pagar precio de agencia. Diagnóstico exacto a la
+              primera, suspensión nueva y un trato de primera de principio a fin. Los recomiendo
+              sin pensarlo dos veces.”
+            </blockquote>
+            <div class="testi-user">
+              <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="Retrato de Ricardo Torres" loading="lazy">
+              <div>
+                <strong>Ricardo Torres</strong>
+                <span>BMW 330i 2020</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COTIZACIÓN ============ -->
+    <section class="section bg-alt" id="cotizar">
+      <div class="container">
+        <div class="quote-wrap">
+          <div class="quote-info reveal">
+            <p class="section-tag">Cotización</p>
+            <h2 class="section-title">Cotiza tu servicio <span class="accent">sin compromiso</span></h2>
+            <p class="section-sub">
+              Cuéntanos qué le pasa a tu auto y recibe un precio claro, por escrito y sin compromiso.
+              El diagnóstico inicial es gratuito con cita previa.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.6 2.6L16.4 9"/></svg>
+                <span>Respuesta en menos de 24 horas hábiles, por llamada o WhatsApp.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.6 2.6L16.4 9"/></svg>
+                <span>Precio final por escrito antes de tocar tu auto.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.6 2.6L16.4 9"/></svg>
+                <span>Aceptamos tarjeta, transferencia y efectivo. Facturamos siempre.</span>
+              </li>
+            </ul>
+            <div class="quick-card">
+              <strong>¿Prefieres hablar directo?</strong>
+              <a href="tel:+525512345678">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+                +52 55 1234 5678
+              </a>
+              <a href="https://wa.me/5215512345678?text=Hola%20AutoPro%20Service%2C%20quiero%20cotizar%20un%20servicio%20para%20mi%20auto" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.7a9.3 9.3 0 0 0-8 14l-1.2 4.5 4.6-1.2A9.3 9.3 0 1 0 12 2.7Z"/><path d="M9 8.5c.6 2.7 3.8 5.9 6.5 6.5l1-1.7-1.9-1-.9.8a6.4 6.4 0 0 1-2.3-2.3l.8-.9-1-1.9L9 8.5Z"/></svg>
+                WhatsApp directo
+              </a>
+              <a href="#contacto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                Ver horarios y ubicación
+              </a>
+            </div>
+          </div>
+
+          <div class="form-card reveal">
+            <form id="cotizacion-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="nombre">Nombre completo <span class="req">*</span></label>
+                  <input class="control" type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" autocomplete="name" required>
+                  <p class="error-msg" id="error-nombre"></p>
+                </div>
+                <div class="field">
+                  <label for="correo">Correo electrónico <span class="req">*</span></label>
+                  <input class="control" type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+                  <p class="error-msg" id="error-correo"></p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+                  <input class="control" type="tel" id="telefono" name="telefono" placeholder="Ej. 55 1234 5678" inputmode="tel" autocomplete="tel" required>
+                  <p class="error-msg" id="error-telefono"></p>
+                </div>
+                <div class="field">
+                  <label for="anio">Año del vehículo <span class="req">*</span></label>
+                  <input class="control" type="number" id="anio" name="anio" placeholder="Ej. 2018" min="1980" max="2027" required>
+                  <p class="error-msg" id="error-anio"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="vehiculo">Marca y modelo <span class="req">*</span></label>
+                <input class="control" type="text" id="vehiculo" name="vehiculo" placeholder="Ej. Honda Civic EX" required>
+                <p class="error-msg" id="error-vehiculo"></p>
+              </div>
+              <div class="field">
+                <label for="servicio">Servicio requerido <span class="req">*</span></label>
+                <select class="control" id="servicio" name="servicio" required>
+                  <option value="" disabled selected>Selecciona un servicio…</option>
+                  <option value="Cambio de aceite y filtros">Cambio de aceite y filtros</option>
+                  <option value="Sistema de frenos">Sistema de frenos</option>
+                  <option value="Diagnóstico computarizado">Diagnóstico computarizado</option>
+                  <option value="Alineación y balanceo">Alineación y balanceo</option>
+                  <option value="Suspensión y dirección">Suspensión y dirección</option>
+                  <option value="Aire acondicionado">Aire acondicionado</option>
+                  <option value="Batería y sistema eléctrico">Batería y sistema eléctrico</option>
+                  <option value="Mantenimiento preventivo">Mantenimiento preventivo</option>
+                  <option value="Otro">Otro (descríbelo abajo)</option>
+                </select>
+                <p class="error-msg" id="error-servicio"></p>
+              </div>
+              <div class="field">
+                <label for="descripcion">Describe el problema <span class="req">*</span></label>
+                <textarea class="control" id="descripcion" name="descripcion" placeholder="Cuéntanos qué síntomas presenta tu auto: ruidos, testigos en el tablero, desde cuándo ocurre…" required></textarea>
+                <p class="error-msg" id="error-descripcion"></p>
+              </div>
+              <button type="submit" class="btn btn-primary">Enviar solicitud de cotización</button>
+              <p class="form-note">Campos marcados con <span class="req">*</span> son obligatorios. Tus datos solo se usan para contactarte.</p>
+              <div class="form-success" id="form-success" hidden role="status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.6 2.6L16.4 9"/></svg>
+                <div>
+                  <strong>¡Solicitud enviada con éxito<span id="success-nombre"></span>!</strong>
+                  <p>Un asesor de AutoPro Service te contactará en menos de 24 horas hábiles para confirmar tu diagnóstico gratuito. También puedes adelantar tu cita por WhatsApp.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO: MAPA + HORARIOS ============ -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-tag">Contacto</p>
+          <h2 class="section-title">Visítanos en <span class="accent">el taller</span></h2>
+          <p class="section-sub">
+            Estamos en la Colonia Del Valle, Ciudad de México. Agenda tu cita o llega directo:
+            el diagnóstico inicial es gratis con cita previa.
+          </p>
+        </div>
+        <div class="contact-wrap">
+          <div class="reveal">
+            <div class="horarios-card">
+              <h3>Horarios de atención</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Día</th><th scope="col">Horario</th><th scope="col">Estado</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="fila-lunes"><td class="dia">Lunes</td><td>9:00 – 19:00</td><td><span class="chip chip-ok">Abierto</span></td></tr>
+                    <tr id="fila-martes"><td class="dia">Martes</td><td>9:00 – 19:00</td><td><span class="chip chip-ok">Abierto</span></td></tr>
+                    <tr id="fila-miercoles"><td class="dia">Miércoles</td><td>9:00 – 19:00</td><td><span class="chip chip-ok">Abierto</span></td></tr>
+                    <tr id="fila-jueves"><td class="dia">Jueves</td><td>9:00 – 19:00</td><td><span class="chip chip-ok">Abierto</span></td></tr>
+                    <tr id="fila-viernes"><td class="dia">Viernes</td><td>9:00 – 19:00</td><td><span class="chip chip-ok">Abierto</span></td></tr>
+                    <tr id="fila-sabado"><td class="dia">Sábado</td><td>9:00 – 14:00</td><td><span class="chip chip-ok">Abierto</span></td></tr>
+                    <tr id="fila-domingo"><td class="dia">Domingo</td><td>—</td><td><span class="chip chip-off">Cerrado</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <ul class="contact-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <span>Av. Insurgentes Sur 1234, Col. Del Valle Norte,<br>Ciudad de México, CDMX</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+                <span><a href="tel:+525512345678">+52 55 1234 5678</a> · <a href="https://wa.me/5215512345678" target="_blank" rel="noopener">WhatsApp</a></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span><a href="mailto:cotizaciones@autoproservice.mx">cotizaciones@autoproservice.mx</a></span>
+              </li>
+            </ul>
+          </div>
+          <div class="map-card reveal">
+            <iframe
+              title="Mapa de ubicación de AutoPro Service, Colonia Del Valle, Ciudad de México"
+              src="https://maps.google.com/maps?q=Av.%20Insurgentes%20Sur%2C%20Col.%20Del%20Valle%2C%20Ciudad%20de%20M%C3%A9xico&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="hazard" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="footer-brand" href="#inicio">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            AUTO<span>PRO</span>
+          </a>
+          <p>
+            Taller mecánico certificado en Ciudad de México. Desde 2011 devolvemos la vida
+            a los autos de nuestros vecinos de la Del Valle y alrededores: diagnóstico honesto,
+            refacciones OEM y garantía por escrito.
+          </p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook de AutoPro Service">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 4v2.3H8v3h2.3v7h3.2z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram de AutoPro Service">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Enlaces</h4>
+          <ul class="footer-links">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#nosotros">¿Por qué elegirnos?</a></li>
+            <li><a href="#proceso">Proceso de trabajo</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#cotizar">Cotiza tu servicio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul class="footer-links">
+            <li><a href="#cotizar">Cambio de aceite y filtros</a></li>
+            <li><a href="#cotizar">Sistema de frenos</a></li>
+            <li><a href="#cotizar">Diagnóstico computarizado</a></li>
+            <li><a href="#cotizar">Alineación y balanceo</a></li>
+            <li><a href="#cotizar">Suspensión y dirección</a></li>
+            <li><a href="#cotizar">Mantenimiento preventivo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul class="footer-links">
+            <li>Av. Insurgentes Sur 1234, Col. Del Valle Norte, CDMX</li>
+            <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+            <li><a href="mailto:cotizaciones@autoproservice.mx">cotizaciones@autoproservice.mx</a></li>
+            <li>Lun – Vie: 9:00 – 19:00<br>Sáb: 9:00 – 14:00 · Dom: cerrado</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> <strong>AutoPro Service</strong>. Todos los derechos reservados.</span>
+        <span>Taller mecánico certificado · Ciudad de México</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BOTÓN FLOTANTE WHATSAPP ============ -->
+  <a class="whatsapp-fab" href="https://wa.me/5215512345678?text=Hola%20AutoPro%20Service%2C%20quiero%20cotizar%20un%20servicio%20para%20mi%20auto" target="_blank" rel="noopener" aria-label="Chatear con AutoPro Service por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.246-.579-.502-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- ============================================================
+       DEPLOY: PUBLICAR ESTA PÁGINA EN VERCEL — https://vercel.com/drop
+       Esta landing es 100% estática (HTML + CSS + JS embebidos): no
+       necesita build, dependencias ni configuración previa.
+
+       PASOS:
+       1. Abre https://vercel.com/drop en tu navegador.
+       2. Si solo tienes el archivo autopro-service.zip, descomprímelo
+          primero; te queda la carpeta "autopro-service" con este
+          index.html adentro.
+       3. Arrastra la carpeta "autopro-service" al área de subida de
+          vercel.com/drop (drag & drop).
+       4. Inicia sesión o crea una cuenta gratuita (GitHub, Google o
+          correo; no pide tarjeta de crédito).
+       5. Vercel detecta el proyecto como sitio estático y lo despliega
+          en segundos, sin pasos adicionales.
+       6. Copia la URL pública que te asigna (p. ej.
+          autopro-service-tuusuario.vercel.app) y compártela.
+       7. (Opcional) Dominio propio: Dashboard → tu proyecto →
+          Settings → Domains → Add.
+
+       NOTA: El ZIP autopro-service.zip ya contiene la estructura
+       portafolio/autopro-service/index.html lista para subir.
+       ============================================================ -->
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Header con fondo sólido al hacer scroll */
+      var header = document.getElementById('site-header');
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* 2. Menú móvil */
+      var menuBtn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      function closeMenu() {
+        nav.classList.remove('open');
+        document.body.classList.remove('nav-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Abrir menú');
+      }
+      menuBtn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        document.body.classList.toggle('nav-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+
+      /* 3. Animaciones al scroll.
+         Navegadores modernos usan CSS animation-timeline: view();
+         el resto usa IntersectionObserver como fallback en JS. */
+      var supportsView = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()');
+      if (!supportsView) {
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+          reveals.forEach(function (el) { io.observe(el); });
+        } else {
+          reveals.forEach(function (el) { el.classList.add('in-view'); });
+        }
+      }
+
+      /* 4. Año dinámico en el footer */
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      /* 5. Resaltar el día actual en la tabla de horarios */
+      var dias = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+      var fila = document.getElementById('fila-' + dias[new Date().getDay()]);
+      if (fila) {
+        fila.classList.add('hoy');
+        var celdaDia = fila.querySelector('.dia');
+        if (celdaDia) {
+          celdaDia.insertAdjacentHTML('beforeend', '<span class="hoy-badge">Hoy</span>');
+        }
+      }
+
+      /* 6. Formulario de cotización con validación en JS */
+      var form = document.getElementById('cotizacion-form');
+      if (form) {
+        var anio = document.getElementById('anio');
+        var anioMaximo = new Date().getFullYear() + 1;
+        if (anio) anio.max = String(anioMaximo);
+
+        var reglas = [
+          {
+            id: 'nombre',
+            test: function (v) { return v.trim().length >= 3; },
+            msg: 'Escribe tu nombre completo (mínimo 3 caracteres).'
+          },
+          {
+            id: 'correo',
+            test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+            msg: 'Ingresa un correo electrónico válido, p. ej. tu@correo.com.'
+          },
+          {
+            id: 'telefono',
+            test: function (v) {
+              var d = v.replace(/\D/g, '');
+              return d.length >= 8 && d.length <= 15;
+            },
+            msg: 'Ingresa un teléfono válido (entre 8 y 15 dígitos).'
+          },
+          {
+            id: 'vehiculo',
+            test: function (v) { return v.trim().length >= 3; },
+            msg: 'Indica la marca y el modelo de tu auto.'
+          },
+          {
+            id: 'anio',
+            test: function (v) {
+              var n = parseInt(v, 10);
+              return !isNaN(n) && n >= 1980 && n <= anioMaximo;
+            },
+            msg: 'Ingresa un año entre 1980 y ' + anioMaximo + '.'
+          },
+          {
+            id: 'servicio',
+            test: function (v) { return v !== ''; },
+            msg: 'Selecciona el servicio que necesitas.'
+          },
+          {
+            id: 'descripcion',
+            test: function (v) { return v.trim().length >= 10; },
+            msg: 'Cuéntanos brevemente qué le pasa a tu auto (mínimo 10 caracteres).'
+          }
+        ];
+
+        function marcarError(campo, regla) {
+          var wrapper = campo.closest('.field');
+          wrapper.classList.add('invalid');
+          campo.setAttribute('aria-invalid', 'true');
+          var caja = wrapper.querySelector('.error-msg');
+          if (caja) caja.textContent = regla.msg;
+        }
+
+        function limpiarError(campo) {
+          var wrapper = campo.closest('.field');
+          wrapper.classList.remove('invalid');
+          campo.removeAttribute('aria-invalid');
+        }
+
+        reglas.forEach(function (regla) {
+          var campo = document.getElementById(regla.id);
+          campo.addEventListener('input', function () { limpiarError(campo); });
+          campo.addEventListener('change', function () { limpiarError(campo); });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var primerInvalido = null;
+          reglas.forEach(function (regla) {
+            var campo = document.getElementById(regla.id);
+            if (!regla.test(campo.value)) {
+              marcarError(campo, regla);
+              if (!primerInvalido) primerInvalido = campo;
+            } else {
+              limpiarError(campo);
+            }
+          });
+
+          if (primerInvalido) {
+            primerInvalido.focus();
+            return;
+          }
+
+          var nombre = document.getElementById('nombre').value.trim().split(/\s+/)[0];
+          var destino = document.getElementById('success-nombre');
+          if (destino) {
+            destino.textContent = ', ' + nombre.charAt(0).toUpperCase() + nombre.slice(1);
+          }
+          var exito = document.getElementById('form-success');
+          if (exito) {
+            exito.hidden = false;
+            exito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
